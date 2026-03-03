@@ -1,0 +1,71 @@
+---
+# tasks file for lab
+    - name: install essentials
+      apt:
+        name:
+          - build-essential
+          - apache2
+          - php
+          - openssl
+          - perl
+          - make
+          - php-gd
+          - libgd-dev
+          - libapache2-mod-php
+          - libperl-dev
+          - libssl-dev
+          - daemon
+          - wget
+          - apache2-utils
+          - unzip
+        state: present
+        update_cache: yes
+      when: ansible_distribution == "Ubuntu"
+
+
+    - name: Install Essentials for ubuntu
+      dnf: 
+          name:
+          - gcc
+          - glibc
+          - glibc-common
+          - wget
+          - unzip
+          - httpd
+          - php
+          - gd
+          - make
+          - net-snmp
+          - openssl-devel
+          - perl
+          - perl-devel
+          - gettext
+          - autoconf
+          - automake
+          - libtool
+          state: present
+      when: ansible_distribution == "CentOS"
+
+    - name: creates nagios group
+      group:
+        name: zerojay
+        state: present
+    
+    - name: creates nagios user
+      user:
+        name: serge
+        group: serge
+        append: yes
+        state: present
+  
+
+    - name: install nagios
+      unarchive: 
+        src: https://go.nagios.org/get-core/4-5-11
+        dest: /usr/local/bin
+        remote_src: yes
+        mode: 0755
+        owner: root
+        group: root
+        creates: /usr/local/bin/nagios
+

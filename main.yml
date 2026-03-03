@@ -1,0 +1,7 @@
+---
+
+- hosts: all
+  name: installing essentials
+  become: True
+  roles:
+  - lab
